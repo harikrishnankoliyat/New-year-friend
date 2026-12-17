@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>Merry Christmas, Secret Friend! 🎁</title>
+    <title>Happy New Year, Rahana! 🎄🥂</title>
     <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
     <!-- Google Fonts: Inter & Playfair Display -->
@@ -14,50 +14,91 @@
     <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.3/dist/confetti.browser.min.js"></script>
 
     <style>
-        /* Festive Background & Typography */
+        /* Festive Christmas Emerald-Green to Midnight-Navy New Year Theme */
         body {
             font-family: 'Inter', sans-serif;
-            background: radial-gradient(circle at top, #1b4332 0%, #0d2b1d 55%, #071911 100%);
+            background: linear-gradient(160deg, #071a14 0%, #0c2420 35%, #0b1630 70%, #111835 100%);
             min-height: 100vh;
             overflow-x: hidden;
-            color: #fefae0;
+            color: #fef9e7;
         }
 
         .font-festive {
             font-family: 'Playfair Display', serif;
         }
 
-        /* Falling Snowflakes */
+        /* Crisp Falling Snowflakes with Gentle Sway */
         .snowflake {
             position: fixed;
             top: -10%;
-            color: rgba(255, 255, 255, 0.78);
+            color: rgba(255, 255, 255, 0.92);
+            user-select: none;
+            pointer-events: none;
+            z-index: 2;
+            animation: snowFall linear infinite;
+            text-shadow: 0 0 8px rgba(255, 255, 255, 0.6);
+        }
+
+        @keyframes snowFall {
+            0% {
+                transform: translateY(-5vh) translateX(0px) rotate(0deg);
+                opacity: 0;
+            }
+            10% { opacity: 0.95; }
+            50% { transform: translateY(50vh) translateX(22px) rotate(180deg); }
+            85% { opacity: 0.85; }
+            100% {
+                transform: translateY(112vh) translateX(-18px) rotate(360deg);
+                opacity: 0;
+            }
+        }
+
+        /* Floating Golden New Year Sparkles */
+        .sparkle {
+            position: fixed;
+            bottom: -10%;
+            color: rgba(246, 211, 101, 0.85);
             user-select: none;
             pointer-events: none;
             z-index: 1;
-            animation: fall linear infinite;
-            text-shadow: 0 0 6px rgba(255, 255, 255, 0.4);
+            animation: floatUp linear infinite;
+            text-shadow: 0 0 10px rgba(246, 211, 101, 0.7);
         }
 
-        @keyframes fall {
+        @keyframes floatUp {
             0% {
-                transform: translateY(-10vh) translateX(0) rotate(0deg);
+                transform: translateY(10vh) translateX(0) rotate(0deg) scale(0.75);
                 opacity: 0;
             }
-            10% { opacity: 0.9; }
-            90% { opacity: 0.7; }
+            15% { opacity: 0.9; }
+            85% { opacity: 0.7; }
             100% {
-                transform: translateY(110vh) translateX(25px) rotate(360deg);
+                transform: translateY(-110vh) translateX(24px) rotate(240deg) scale(1.1);
                 opacity: 0;
             }
         }
 
-        /* Shimmering Gold Border Glow */
+        /* Warm Ambient Holiday Glows (Gold, Crimson Red, Pine Green, Champagne) */
+        .holiday-glow {
+            position: fixed;
+            border-radius: 9999px;
+            pointer-events: none;
+            z-index: 0;
+            filter: blur(55px);
+            opacity: 0.24;
+            animation: pulseGlow 7s ease-in-out infinite alternate;
+        }
+        @keyframes pulseGlow {
+            0% { transform: scale(0.92); opacity: 0.16; }
+            100% { transform: scale(1.14); opacity: 0.30; }
+        }
+
+        /* Shimmering Champagne Gold Border Glow */
         .card-glow {
             box-shadow:
-                0 0 0 3px #d4af37,
-                0 0 28px rgba(212, 175, 55, 0.35),
-                0 20px 45px rgba(0, 0, 0, 0.65);
+                0 0 0 3px #f6d365,
+                0 0 34px rgba(246, 211, 101, 0.38),
+                0 22px 52px rgba(0, 0, 0, 0.78);
         }
 
         /* Scratch Card Container */
@@ -83,7 +124,7 @@
             touch-action: none;
             user-select: none;
             -webkit-user-select: none;
-            cursor: crosshair;
+            cursor: pointer;
             transition: opacity 0.35s ease;
         }
 
@@ -105,77 +146,238 @@
             animation: popIn 0.35s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
         }
 
-        /* Full-Screen Reveal Overlay Fade */
+        /* Full-Screen Reveal Overlay */
         #fullScreenReveal {
             position: fixed;
             inset: 0;
             width: 100vw;
             height: 100vh;
             z-index: 40;
-            background: #071911;
+            background: #071a14;
             transition: opacity 0.45s ease;
         }
         #fullScreenReveal.hidden {
             display: none;
         }
         .top-scrim {
-            background: linear-gradient(to bottom, rgba(7, 25, 17, 0.92) 0%, rgba(7, 25, 17, 0.65) 65%, rgba(7, 25, 17, 0) 100%);
+            background: linear-gradient(to bottom, rgba(7, 26, 20, 0.92) 0%, rgba(11, 22, 48, 0.68) 65%, rgba(11, 22, 48, 0) 100%);
+        }
+
+        /* =========================================================
+           Santa Claus Sleigh Intro Overlay & Animations
+        ========================================================= */
+        #santaIntro {
+            position: fixed;
+            inset: 0;
+            z-index: 60;
+            background: radial-gradient(circle at 50% 35%, #0e2e25 0%, #0b1630 55%, #050a18 100%);
+            transition: opacity 0.65s ease, visibility 0.65s ease;
+        }
+        #santaIntro.fade-out {
+            opacity: 0;
+            visibility: hidden;
+            pointer-events: none;
+        }
+
+        /* Santa flying smoothly left-to-right across the starry sky */
+        .santa-sleigh-track {
+            position: relative;
+            width: 100%;
+            height: 200px;
+            overflow-x: hidden;
+            overflow-y: visible;
+        }
+        .santa-sleigh {
+            position: absolute;
+            top: 28px;
+            left: -260px;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            white-space: nowrap;
+            animation: flyAcross 3.2s cubic-bezier(0.32, 0.08, 0.25, 1) forwards;
+            filter: drop-shadow(0 0 18px rgba(246, 211, 101, 0.55));
+        }
+        @keyframes flyAcross {
+            0% {
+                transform: translateX(0) translateY(14px) rotate(-4deg) scale(0.95);
+            }
+            35% {
+                transform: translateX(calc(50vw + 60px)) translateY(-10px) rotate(2deg) scale(1.06);
+            }
+            65% {
+                transform: translateX(calc(72vw + 120px)) translateY(4px) rotate(-2deg) scale(1.02);
+            }
+            100% {
+                transform: translateX(calc(118vw + 340px)) translateY(-18px) rotate(4deg) scale(0.96);
+            }
+        }
+
+        /* Sparkling golden stardust trail behind the sleigh */
+        .stardust-trail {
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+            margin-right: 4px;
+            animation: twinkleTrail 0.6s ease-in-out infinite alternate;
+        }
+        @keyframes twinkleTrail {
+            0% { opacity: 0.45; transform: scale(0.9); }
+            100% { opacity: 1; transform: scale(1.12); }
+        }
+
+        /* Glowing gift box carried & dropped mid-flight */
+        .gift-glow {
+            filter: drop-shadow(0 0 14px rgba(239, 68, 68, 0.9)) drop-shadow(0 0 22px rgba(246, 211, 101, 0.85));
+            animation: giftBob 0.5s ease-in-out infinite alternate;
+        }
+        @keyframes giftBob {
+            0% { transform: translateY(-2px) rotate(-6deg); }
+            100% { transform: translateY(3px) rotate(6deg); }
+        }
+
+        .dropped-gift {
+            position: absolute;
+            left: 50%;
+            top: 52px;
+            transform: translate(-50%, -20px) scale(0);
+            opacity: 0;
+            font-size: 3.1rem;
+            filter: drop-shadow(0 0 20px rgba(246, 211, 101, 0.85));
+            animation: dropAndBounce 1.75s cubic-bezier(0.28, 0.84, 0.42, 1) 1.05s forwards;
+        }
+        @keyframes dropAndBounce {
+            0% {
+                opacity: 0;
+                transform: translate(-50%, -30px) scale(0.4) rotate(-18deg);
+            }
+            20% {
+                opacity: 1;
+                transform: translate(-50%, 62px) scale(1.08) rotate(8deg);
+            }
+            42% {
+                opacity: 1;
+                transform: translate(-50%, 36px) scale(0.96) rotate(-5deg);
+            }
+            62% {
+                opacity: 1;
+                transform: translate(-50%, 62px) scale(1.03) rotate(3deg);
+            }
+            80% {
+                opacity: 1;
+                transform: translate(-50%, 54px) scale(1) rotate(-1deg);
+            }
+            100% {
+                opacity: 1;
+                transform: translate(-50%, 62px) scale(1.04) rotate(0deg);
+            }
+        }
+
+        .intro-caption {
+            animation: pulseCaption 1.4s ease-in-out infinite alternate;
+        }
+        @keyframes pulseCaption {
+            0% { opacity: 0.72; transform: translateY(0); }
+            100% { opacity: 1; transform: translateY(-2px); }
         }
     </style>
 </head>
-<body class="flex flex-col items-center justify-between py-6 px-4 relative selection:bg-amber-400 selection:text-emerald-950">
+<body class="flex flex-col items-center justify-between py-6 px-4 relative selection:bg-amber-300 selection:text-slate-950">
 
-    <!-- Falling Snowflakes Container -->
+    <!-- Animated Santa Claus Sleigh Intro Overlay -->
+    <div id="santaIntro" class="flex flex-col items-center justify-center px-6 text-center select-none">
+        <!-- Subtle Top Skip Button -->
+        <button id="skipIntroBtn" type="button"
+                class="absolute top-5 right-5 px-3.5 py-1.5 rounded-full bg-white/10 hover:bg-white/20 border border-amber-300/40 text-amber-200 text-xs font-semibold tracking-wide backdrop-blur-sm transition active:scale-95">
+            Skip &rarr;
+        </button>
+
+        <!-- Glowing Starry Crescent Moon Accent -->
+        <div class="text-5xl mb-3 opacity-90 drop-shadow-[0_0_24px_rgba(246,211,101,0.6)]" aria-hidden="true">
+            🌙✨
+        </div>
+
+        <!-- Santa Sleigh Animation Stage -->
+        <div class="santa-sleigh-track w-full max-w-lg mx-auto" aria-hidden="true">
+            <div class="santa-sleigh">
+                <span class="stardust-trail text-lg">✨✦✧✨</span>
+                <span class="gift-glow text-3xl">🎁</span>
+                <span class="text-4xl">🎅</span>
+                <span class="text-4xl">🛷</span>
+                <span class="text-4xl">🦌</span>
+                <span class="text-4xl">🦌</span>
+            </div>
+            <!-- Bouncing Gift Dropped Mid-Flight -->
+            <div class="dropped-gift">🎁</div>
+        </div>
+
+        <!-- Animated Caption -->
+        <p class="intro-caption font-festive text-xl sm:text-2xl font-bold text-amber-200 mt-2 tracking-wide drop-shadow-[0_2px_10px_rgba(246,211,101,0.35)]">
+            <span class="whitespace-nowrap">Special delivery for Rahana...</span>
+            <span class="block sm:inline mt-1 sm:mt-0">🎁✨</span>
+        </p>
+        <p class="text-xs text-slate-300/75 mt-2 tracking-wider uppercase font-medium">
+            Loading your surprise
+        </p>
+    </div>
+
+    <!-- Warm Ambient Holiday Glows -->
+    <div class="holiday-glow w-60 h-60 bg-emerald-500 top-4 -left-16" aria-hidden="true"></div>
+    <div class="holiday-glow w-56 h-56 bg-red-600 top-24 -right-20" aria-hidden="true" style="animation-delay: 1.5s;"></div>
+    <div class="holiday-glow w-64 h-64 bg-amber-400 bottom-8 -left-14" aria-hidden="true" style="animation-delay: 3s;"></div>
+    <div class="holiday-glow w-60 h-60 bg-amber-200 -bottom-10 right-0" aria-hidden="true" style="animation-delay: 2.2s;"></div>
+
+    <!-- Falling Snowflakes & Rising Golden Sparkles -->
     <div id="snowContainer" aria-hidden="true"></div>
+    <div id="sparkleContainer" aria-hidden="true"></div>
 
-    <!-- Decorative Top Lights Bar -->
-    <div class="w-full max-w-md flex justify-center gap-3 mb-2 z-10 opacity-90" aria-hidden="true">
-        <span class="w-2.5 h-2.5 rounded-full bg-red-500 shadow-[0_0_8px_#ef4444]"></span>
-        <span class="w-2.5 h-2.5 rounded-full bg-amber-300 shadow-[0_0_8px_#fcd34d]"></span>
-        <span class="w-2.5 h-2.5 rounded-full bg-emerald-400 shadow-[0_0_8px_#34d399]"></span>
-        <span class="w-2.5 h-2.5 rounded-full bg-red-500 shadow-[0_0_8px_#ef4444]"></span>
-        <span class="w-2.5 h-2.5 rounded-full bg-amber-300 shadow-[0_0_8px_#fcd34d]"></span>
-        <span class="w-2.5 h-2.5 rounded-full bg-emerald-400 shadow-[0_0_8px_#34d399]"></span>
-        <span class="w-2.5 h-2.5 rounded-full bg-red-500 shadow-[0_0_8px_#ef4444]"></span>
+    <!-- Multi-Colored Holiday String Lights -->
+    <div class="w-full max-w-md flex justify-center gap-3 mb-2 z-10 opacity-95" aria-hidden="true">
+        <span class="w-2.5 h-2.5 rounded-full bg-amber-300 shadow-[0_0_10px_#fcd34d]"></span>
+        <span class="w-2.5 h-2.5 rounded-full bg-red-500 shadow-[0_0_10px_#ef4444]"></span>
+        <span class="w-2.5 h-2.5 rounded-full bg-emerald-400 shadow-[0_0_10px_#34d399]"></span>
+        <span class="w-2.5 h-2.5 rounded-full bg-amber-50 shadow-[0_0_10px_#fef3c7]"></span>
+        <span class="w-2.5 h-2.5 rounded-full bg-amber-200 shadow-[0_0_10px_#fde68a]"></span>
+        <span class="w-2.5 h-2.5 rounded-full bg-red-500 shadow-[0_0_10px_#ef4444]"></span>
+        <span class="w-2.5 h-2.5 rounded-full bg-emerald-400 shadow-[0_0_10px_#34d399]"></span>
+        <span class="w-2.5 h-2.5 rounded-full bg-amber-300 shadow-[0_0_10px_#fcd34d]"></span>
     </div>
 
     <!-- Header Section -->
-    <header class="text-center max-w-md mx-auto z-10 mb-4">
-        <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-red-900/70 border border-amber-400/50 text-amber-200 text-xs font-semibold tracking-wider uppercase mb-2.5 shadow-md">
-            <span>✨ Office Christmas Friend 2026</span>
+    <header class="text-center w-full max-w-md mx-auto z-10 mb-4 px-2">
+        <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-950/80 border border-amber-300/50 text-amber-200 text-[11px] sm:text-xs font-semibold tracking-wider uppercase mb-2.5 shadow-md whitespace-nowrap">
+            <span>✨ NEW YEAR FRIEND</span>
         </div>
-        <h1 class="font-festive text-2xl sm:text-3xl font-extrabold text-amber-300 drop-shadow-[0_2px_8px_rgba(0,0,0,0.6)] leading-tight">
-            🎄 Merry Christmas, Secret Friend! 🎁
+        <h1 class="font-festive text-3xl sm:text-4xl font-extrabold text-amber-200 drop-shadow-[0_2px_10px_rgba(246,211,101,0.35)] leading-tight flex flex-col items-center">
+            <span class="whitespace-nowrap">🎄 Happy New Year</span>
+            <span class="whitespace-nowrap">Rahana! 🥂</span>
         </h1>
-        <p class="text-emerald-100/90 text-sm sm:text-base mt-1.5 px-2">
-            Scratch the foil completely (90%+) to uncover your gift!
+        <p class="text-slate-200/90 text-[13px] sm:text-base mt-1.5 whitespace-nowrap">
+            Scratch the foil to reveal your gift!
         </p>
     </header>
 
     <!-- Main Centerpiece -->
     <main class="relative z-10 flex flex-col items-center w-full max-w-md">
         <!-- Live Scratch Progress Badge -->
-        <div id="hintBadge" class="mb-3 px-4 py-1.5 rounded-full bg-black/40 border border-amber-300/35 text-amber-100 text-xs font-medium flex items-center gap-2 shadow">
-            <span id="hintLabel">👆 Scratch with finger or mouse</span>
+        <div id="hintBadge" class="mb-3 px-4 py-1.5 rounded-full bg-black/45 border border-amber-300/40 text-slate-100 text-xs font-medium flex items-center gap-2 shadow">
+            <span id="hintLabel">👇 Scratch with finger</span>
             <span id="progressText" class="text-amber-300 font-extrabold tabular-nums">0%</span>
         </div>
 
         <!-- Card Wrapper -->
-        <div id="scratchContainer" class="scratch-container card-glow bg-gradient-to-b from-[#fffdf7] via-[#fff6e5] to-[#fcebc2] text-emerald-950">
+        <div id="scratchContainer" class="scratch-container card-glow bg-gradient-to-b from-[#08221b] via-[#0c2724] to-[#0b1630] text-amber-50">
 
             <!-- Hidden Underneath Content -->
             <div class="w-full h-full flex flex-col items-center justify-between p-4 text-center relative">
 
                 <!-- Mystery Layer (Shown while scratching 0% - 89% so NOTHING is spoiled) -->
                 <div id="mysteryLayer" class="w-full h-full flex flex-col items-center justify-center gap-3 px-4 select-none">
-                    <div class="w-20 h-20 rounded-full bg-amber-100/80 border-2 border-dashed border-amber-400/70 flex items-center justify-center shadow-inner">
-                        <span class="text-4xl opacity-80">✨</span>
+                    <div class="w-20 h-20 rounded-full bg-amber-300/10 border-2 border-dashed border-amber-300/60 flex items-center justify-center shadow-inner">
+                        <span class="text-4xl opacity-90">✨</span>
                     </div>
-                    <p class="font-festive text-lg font-bold text-amber-800/80 tracking-wide">
-                        Keep scratching...
-                    </p>
-                    <p class="text-xs font-medium text-amber-700/70">
-                        Your surprise unlocks at 90% ✨
+                    <p class="font-festive text-lg font-bold text-amber-200/90 tracking-wide">
+                        Keep scratching... ✨
                     </p>
                 </div>
 
@@ -183,80 +385,74 @@
                 <div id="attemptOneContent" class="w-full h-full hidden flex-col items-center justify-center gap-3 px-2 animate-pop">
                     <div class="text-6xl select-none">😅</div>
                     <div>
-                        <p class="text-xs font-extrabold tracking-widest uppercase text-red-700 mb-1">
+                        <p class="text-xs font-extrabold tracking-widest uppercase text-amber-300 mb-1">
                             Oh No!
                         </p>
-                        <h2 class="font-festive text-2xl font-extrabold text-emerald-900 leading-tight">
+                        <h2 class="font-festive text-2xl font-extrabold text-white leading-tight">
                             Better Luck<br>Next Time!
                         </h2>
-                        <p class="text-xs font-medium text-emerald-800/90 mt-2.5 leading-relaxed">
+                        <p class="text-xs font-medium text-slate-200/90 mt-2.5 leading-relaxed">
                             Oops! Santa's elf dropped your gift...<br>
-                            Don't worry, check the button below!
+                            Wait — you have one more chance!
                         </p>
                     </div>
                 </div>
 
                 <!-- ATTEMPT 2: Real Kuzhi Mandi Win (Revealed ONLY at >= 90%) -->
                 <div id="attemptTwoContent" class="w-full h-full hidden flex-col items-center justify-between relative animate-pop">
-                    <div class="absolute -top-4 -left-4 w-16 h-16 overflow-hidden pointer-events-none">
-                        <div class="bg-red-700 text-amber-200 text-[9px] font-bold uppercase tracking-wider text-center w-24 py-0.5 -rotate-45 -translate-x-7 translate-y-3 shadow">
-                            Xmas Gift
-                        </div>
-                    </div>
-                    <div class="absolute -top-1 -right-1 text-lg select-none" aria-hidden="true">🎅</div>
-
-                    <div class="mt-0.5">
-                        <p class="text-xs font-extrabold tracking-widest uppercase text-red-700">
+                    <div class="mt-1">
+                        <p class="text-xs font-extrabold tracking-widest uppercase text-amber-300">
                             🎉 YOU WON! 🎉
                         </p>
-                        <h2 class="font-festive text-xl font-extrabold text-emerald-900 leading-tight mt-0.5">
+                        <h2 class="font-festive text-xl font-extrabold text-white leading-tight mt-0.5">
                             You Won 2 Days of<br>
-                            <span class="text-red-700">Kuzhi Mandi! 🍗</span>
+                            <span class="text-amber-300">Kuzhi Mandi! 🍗</span>
                         </h2>
-                        <p class="text-[11px] font-medium text-emerald-800/90 mt-1 px-1">
-                            Because every foodie deserves the best Mandi in town!
-                        </p>
                     </div>
 
                     <!-- Photo Reveal Frame -->
-                    <div class="relative w-full h-44 my-2 rounded-2xl border-2 border-dashed border-amber-500 bg-gradient-to-br from-amber-100 to-orange-100 overflow-hidden shadow-inner">
-                        <img id="revealPhoto" src="https://drive.google.com/thumbnail?id=1-t-tbKh_IaOWralq_4OIxoa66aWbFKne&sz=w1200" referrerpolicy="no-referrer" alt="Happy Foodie enjoying Kuzhi Mandi" class="w-full h-full object-cover object-center">
+                    <div class="relative w-full h-52 my-2 rounded-2xl border-2 border-dashed border-amber-300 bg-slate-900 overflow-hidden shadow-inner">
+                        <img id="revealPhoto"
+                             src="https://drive.google.com/thumbnail?id=1-t-tbKh_IaOWralq_4OIxoa66aWbFKne&sz=w1200"
+                             referrerpolicy="no-referrer"
+                             alt="Happy Foodie enjoying Kuzhi Mandi"
+                             class="w-full h-full object-cover object-center">
                     </div>
 
-                    <p class="text-[10px] font-semibold text-emerald-800/80">
-                        Enjoy extra mayonnaise & unlimited good vibes 🧄✨
+                    <p class="text-[10px] font-semibold text-amber-200/80">
+                        Cheers to 2027 &amp; unlimited good vibes 🥂✨
                     </p>
                 </div>
             </div>
 
-            <!-- Interactive Scratch Foil Canvas (Always directly over the card content) -->
+            <!-- Interactive Scratch Foil Canvas -->
             <canvas id="scratchCanvas"></canvas>
         </div>
     </main>
 
     <!-- Footer -->
-    <footer class="mt-6 text-center text-[11px] text-emerald-200/60 z-10">
-        Made with holiday cheer & extra mayonnaise 🧄✨
+    <footer class="mt-6 text-center text-[11px] text-slate-300/65 z-10">
+        Merry Christmas &amp; Happy New Year 2027, Rahana 🎄🥂
     </footer>
 
     <!-- Attempt 1: Centered Modal Popup Overlay -->
-    <div id="secondChanceModal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-5 bg-black/70 backdrop-blur-md">
-        <div class="w-full max-w-xs rounded-3xl bg-gradient-to-b from-[#fffdf7] via-[#fff6e5] to-[#fcebc2] border-2 border-amber-400 shadow-[0_0_40px_rgba(212,175,55,0.45)] p-6 text-center text-emerald-950 animate-pop">
+    <div id="secondChanceModal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-5 bg-black/75 backdrop-blur-md">
+        <div class="w-full max-w-xs rounded-3xl bg-gradient-to-b from-[#0d2620] via-[#0b1630] to-[#071a14] border-2 border-amber-300 shadow-[0_0_45px_rgba(246,211,101,0.4)] p-6 text-center text-white animate-pop">
             <div class="text-6xl mb-3 select-none">😅</div>
-            <h2 class="font-festive text-2xl font-extrabold text-emerald-900 leading-tight">
+            <h2 class="font-festive text-2xl font-extrabold text-amber-200 leading-tight">
                 Better Luck Next Time!
             </h2>
-            <p class="text-sm font-medium text-emerald-800/90 mt-2.5 leading-relaxed">
+            <p class="text-sm font-medium text-slate-200/90 mt-2.5 leading-relaxed">
                 Oops! Santa's elf dropped your gift... Wait — you have one more chance!
             </p>
             <button id="secondChanceBtn" type="button"
-                class="mt-5 w-full py-3.5 px-4 rounded-2xl bg-gradient-to-r from-emerald-800 via-emerald-700 to-emerald-800 hover:from-emerald-700 hover:to-emerald-700 text-amber-200 font-bold text-sm shadow-xl border-2 border-amber-400 transition transform active:scale-95 btn-gold-pulse">
+                class="mt-5 w-full py-3.5 px-4 rounded-2xl bg-gradient-to-r from-amber-300 via-yellow-200 to-amber-400 hover:from-amber-200 hover:to-amber-300 text-slate-950 font-extrabold text-sm shadow-xl border border-white/60 transition transform active:scale-95 btn-gold-pulse">
                 🎁 Try Again (Last Chance!)
             </button>
         </div>
     </div>
 
-    <!-- Attempt 2: Full-Screen Image Reveal View -->
+    <!-- Attempt 2: Clean Full-Screen Image Reveal View -->
     <div id="fullScreenReveal" class="hidden flex-col justify-between">
         <!-- Full-Screen Vertical Image (Hard-set) -->
         <img id="fullScreenImg"
@@ -265,13 +461,13 @@
              alt="Happy Foodie enjoying a huge plate of Kuzhi Mandi"
              class="fixed inset-0 w-screen h-screen object-cover object-center z-0">
 
-        <!-- Top Header Bar (Positioned high above with gradient scrim so it NEVER covers her face or the food) -->
+        <!-- Top Header Bar (Never covers her face or the food) -->
         <div class="top-scrim fixed top-0 left-0 right-0 z-20 pt-5 pb-10 px-4 text-center pointer-events-none">
-            <div class="inline-flex items-center gap-1.5 px-3 py-0.5 rounded-full bg-red-900/80 border border-amber-400/60 text-amber-200 text-[10px] font-bold tracking-widest uppercase mb-1.5 shadow">
-                <span>🎄 Christmas Friend 2026</span>
+            <div class="inline-flex items-center gap-1.5 px-3 py-0.5 rounded-full bg-emerald-950/85 border border-amber-300/60 text-amber-200 text-[10px] font-bold tracking-widest uppercase mb-1.5 shadow">
+                <span>✨ NEW YEAR FRIEND</span>
             </div>
-            <h2 class="font-festive text-lg sm:text-2xl font-extrabold text-amber-300 drop-shadow-[0_2px_8px_rgba(0,0,0,0.85)] leading-snug max-w-md mx-auto">
-                🎉 SURPRISE! Merry Christmas!<br>
+            <h2 class="font-festive text-lg sm:text-2xl font-extrabold text-amber-200 drop-shadow-[0_2px_8px_rgba(0,0,0,0.9)] leading-snug max-w-md mx-auto">
+                🎄✨ Happy New Year, Rahana! 🥂<br>
                 You Won Kuzhi Mandi for 2 Days! 🍗
             </h2>
         </div>
@@ -279,38 +475,76 @@
 
     <script>
         /* =========================================================
-           1. Falling Snowflakes Generator
+           0. Santa Claus Sleigh Intro Controller
+        ========================================================= */
+        const santaIntro = document.getElementById('santaIntro');
+        const skipIntroBtn = document.getElementById('skipIntroBtn');
+        let introDismissed = false;
+
+        function dismissSantaIntro() {
+            if (introDismissed) return;
+            introDismissed = true;
+            santaIntro.classList.add('fade-out');
+            // Re-init foil sizing once intro begins fading so canvas is always crisp
+            setTimeout(() => {
+                santaIntro.style.display = 'none';
+            }, 700);
+        }
+
+        skipIntroBtn.addEventListener('click', dismissSantaIntro);
+
+        /* =========================================================
+           1. Falling Snowflakes & Floating Golden Sparkles
         ========================================================= */
         function createSnowflakes() {
             const container = document.getElementById('snowContainer');
             const flakes = ['❄', '❅', '❆', '•'];
-            for (let i = 0; i < 28; i++) {
+            for (let i = 0; i < 34; i++) {
                 const flake = document.createElement('span');
                 flake.className = 'snowflake';
                 flake.textContent = flakes[Math.floor(Math.random() * flakes.length)];
                 flake.style.left = Math.random() * 100 + 'vw';
-                flake.style.fontSize = (Math.random() * 0.9 + 0.6) + 'rem';
+                flake.style.fontSize = (Math.random() * 0.85 + 0.5) + 'rem';
+                flake.style.opacity = (Math.random() * 0.5 + 0.4).toString();
                 flake.style.animationDuration = (Math.random() * 8 + 7) + 's';
                 flake.style.animationDelay = (Math.random() * 10) + 's';
                 container.appendChild(flake);
             }
         }
 
+        function createSparkles() {
+            const container = document.getElementById('sparkleContainer');
+            const glyphs = ['✦', '✧', '⋆', '✨'];
+            for (let i = 0; i < 24; i++) {
+                const sp = document.createElement('span');
+                sp.className = 'sparkle';
+                sp.textContent = glyphs[Math.floor(Math.random() * glyphs.length)];
+                sp.style.left = Math.random() * 100 + 'vw';
+                sp.style.fontSize = (Math.random() * 0.8 + 0.45) + 'rem';
+                sp.style.color = Math.random() > 0.35
+                    ? 'rgba(246, 211, 101, 0.88)'
+                    : 'rgba(255, 250, 230, 0.8)';
+                sp.style.animationDuration = (Math.random() * 9 + 7) + 's';
+                sp.style.animationDelay = (Math.random() * 10) + 's';
+                container.appendChild(sp);
+            }
+        }
+
         /* =========================================================
-           2. Festive Confetti Burst
+           2. Festive Gold, Red, Green & Silver Confetti Burst
         ========================================================= */
         function fireFestiveConfetti() {
             if (typeof confetti !== 'function') return;
-            const colors = ['#d4af37', '#dc2626', '#15803d', '#fef08a', '#ffffff'];
-            confetti({ particleCount: 110, spread: 75, origin: { y: 0.6 }, colors });
+            const colors = ['#f6d365', '#d4af37', '#ef4444', '#10b981', '#e2e8f0', '#ffffff'];
+            confetti({ particleCount: 130, spread: 85, origin: { y: 0.6 }, colors });
             setTimeout(() => {
-                confetti({ particleCount: 55, angle: 60, spread: 55, origin: { x: 0 }, colors });
-                confetti({ particleCount: 55, angle: 120, spread: 55, origin: { x: 1 }, colors });
+                confetti({ particleCount: 65, angle: 60, spread: 60, origin: { x: 0 }, colors });
+                confetti({ particleCount: 65, angle: 120, spread: 60, origin: { x: 1 }, colors });
             }, 220);
         }
 
         /* =========================================================
-           3. Reliable HTML5 Canvas Scratch Card (1:1 Pixel Buffer)
+           3. Exact 1:1 Pointer Events HTML5 Canvas Scratch Card
         ========================================================= */
         const container = document.getElementById('scratchContainer');
         const canvas = document.getElementById('scratchCanvas');
@@ -336,10 +570,6 @@
         let lastPoint = null;
         let scratchMoves = 0;
 
-        /**
-         * Sizes the canvas internal buffer directly to container clientWidth/clientHeight
-         * and paints the shimmering gold-and-red metallic foil coating.
-         */
         function initScratchFoil() {
             const w = container.clientWidth;
             const h = container.clientHeight;
@@ -350,7 +580,7 @@
             canvas.style.opacity = '1';
             canvas.style.pointerEvents = 'auto';
 
-            // Show ONLY the suspenseful mystery layer underneath while scratching
+            // Show ONLY the suspenseful mystery layer while scratching (0% - 89%)
             mysteryLayer.classList.remove('hidden');
             attemptOneContent.classList.add('hidden');
             attemptOneContent.classList.remove('flex');
@@ -363,23 +593,23 @@
             scratchMoves = 0;
             progressText.textContent = '0%';
             hintLabel.textContent = currentAttempt === 1
-                ? '👆 Scratch with finger or mouse'
+                ? '👇 Scratch with finger'
                 : '🎁 Round 2: Scratch to win!';
 
             ctx.save();
             ctx.globalCompositeOperation = 'source-over';
 
-            // Rich red & gold metallic gradient
+            // Festive Champagne-Gold, Emerald & Crimson metallic gradient foil
             const grad = ctx.createLinearGradient(0, 0, w, h);
-            grad.addColorStop(0, '#991b1b');
-            grad.addColorStop(0.28, '#d4af37');
-            grad.addColorStop(0.5, '#fef08a');
-            grad.addColorStop(0.72, '#b8860b');
-            grad.addColorStop(1, '#7f1d1d');
+            grad.addColorStop(0, '#143d30');
+            grad.addColorStop(0.24, '#d4af37');
+            grad.addColorStop(0.5, '#f6d365');
+            grad.addColorStop(0.76, '#b8860b');
+            grad.addColorStop(1, '#5c141d');
             ctx.fillStyle = grad;
             ctx.fillRect(0, 0, w, h);
 
-            // Subtle diagonal sheen stripes
+            // Diagonal sheen stripes
             ctx.strokeStyle = 'rgba(255, 255, 255, 0.16)';
             ctx.lineWidth = 14;
             for (let x = -h; x < w + h; x += 38) {
@@ -389,11 +619,11 @@
                 ctx.stroke();
             }
 
-            // Subtle metallic sparkles
+            // Sparkle speckles
             for (let i = 0; i < 420; i++) {
-                ctx.fillStyle = Math.random() > 0.5
-                    ? 'rgba(255, 255, 255, 0.28)'
-                    : 'rgba(120, 53, 15, 0.18)';
+                ctx.fillStyle = Math.random() > 0.45
+                    ? 'rgba(255, 255, 255, 0.32)'
+                    : 'rgba(246, 211, 101, 0.25)';
                 ctx.fillRect(Math.random() * w, Math.random() * h, 2, 2);
             }
 
@@ -404,31 +634,28 @@
             ctx.strokeRect(14, 14, w - 28, h - 28);
             ctx.setLineDash([]);
 
-            // Festive Foil Text
+            // Foil Text
             ctx.textAlign = 'center';
             ctx.textBaseline = 'middle';
             ctx.font = '38px Arial, sans-serif';
-            ctx.fillText('🎁', w / 2, h / 2 - 58);
+            ctx.fillText('🎄', w / 2, h / 2 - 58);
 
-            ctx.shadowColor = 'rgba(0, 0, 0, 0.45)';
+            ctx.shadowColor = 'rgba(0, 0, 0, 0.55)';
             ctx.shadowBlur = 8;
             ctx.fillStyle = '#fffdf0';
             ctx.font = '800 22px Inter, sans-serif';
-            ctx.fillText(currentAttempt === 1 ? 'SCRATCH HERE! 🎄' : 'ONE MORE CHANCE! 🎄', w / 2, h / 2 - 4);
+            ctx.fillText(currentAttempt === 1 ? 'SCRATCH HERE! 🎉' : 'ONE MORE CHANCE! 🎉', w / 2, h / 2 - 4);
             ctx.font = '700 15px Inter, sans-serif';
             ctx.fillText(currentAttempt === 1 ? 'TO REVEAL YOUR GIFT ✨' : 'SCRATCH TO UNLOCK ✨', w / 2, h / 2 + 26);
 
             ctx.shadowBlur = 0;
-            ctx.fillStyle = 'rgba(255, 253, 240, 0.9)';
+            ctx.fillStyle = 'rgba(255, 253, 240, 0.92)';
             ctx.font = '600 12px Inter, sans-serif';
-            ctx.fillText('Merry Christmas 2026', w / 2, h / 2 + 64);
+            ctx.fillText('For Rahana • 2027', w / 2, h / 2 + 64);
 
             ctx.restore();
         }
 
-        /**
-         * Accurate pointer coordinates mapped to canvas internal pixels.
-         */
         function getCanvasCoords(clientX, clientY) {
             const rect = canvas.getBoundingClientRect();
             return {
@@ -437,18 +664,13 @@
             };
         }
 
-        /**
-         * Erases foil physically at the scratched point and connects from previous point.
-         */
         function scratchLine(point) {
             ctx.globalCompositeOperation = 'destination-out';
 
-            // Filled circle brush (~26px radius)
             ctx.beginPath();
             ctx.arc(point.x, point.y, 26, 0, Math.PI * 2);
             ctx.fill();
 
-            // Connecting rounded stroke (lineWidth = 52) for gap-free swiping
             if (lastPoint) {
                 ctx.beginPath();
                 ctx.lineWidth = 52;
@@ -462,15 +684,11 @@
             lastPoint = point;
         }
 
-        /**
-         * Samples the alpha channel to compute exact scratched percentage.
-         * Triggers round completion ONLY when >= 90% is physically scratched off.
-         */
         function updateScratchProgress() {
             const imgData = ctx.getImageData(0, 0, canvas.width, canvas.height).data;
             let transparentCount = 0;
             let sampledCount = 0;
-            const stride = 16; // Sample every 16th pixel for smooth performance
+            const stride = 16;
 
             for (let i = 3; i < imgData.length; i += 4 * stride) {
                 sampledCount++;
@@ -486,14 +704,12 @@
                 isRoundCompleted = true;
                 progressText.textContent = '100%';
 
-                // Smoothly fade & clear remaining foil
                 canvas.style.opacity = '0';
                 canvas.style.pointerEvents = 'none';
                 setTimeout(() => {
                     ctx.clearRect(0, 0, canvas.width, canvas.height);
                 }, 350);
 
-                // Hide mystery placeholder and pop up the round's real result
                 mysteryLayer.classList.add('hidden');
 
                 if (currentAttempt === 1) {
@@ -506,7 +722,6 @@
                     attemptTwoContent.classList.add('flex');
                     hintLabel.textContent = '🎉 Unlocked!';
                     fireFestiveConfetti();
-                    // Transition smoothly to full-screen image reveal
                     setTimeout(() => {
                         openFullScreenReveal();
                     }, 380);
@@ -514,7 +729,6 @@
             }
         }
 
-        // Pointer Events (primary unified API with setPointerCapture)
         canvas.addEventListener('pointerdown', (e) => {
             if (isRoundCompleted) return;
             e.preventDefault();
@@ -522,7 +736,7 @@
             try {
                 canvas.setPointerCapture(e.pointerId);
             } catch (err) {
-                // Ignore if pointer capture is unsupported
+                // Ignore if unsupported
             }
             const pt = getCanvasCoords(e.clientX, e.clientY);
             lastPoint = pt;
@@ -571,11 +785,13 @@
 
         window.addEventListener('load', () => {
             createSnowflakes();
+            createSparkles();
             initScratchFoil();
+            // Automatically fade out the Santa sleigh intro after ~3.2s
+            setTimeout(dismissSantaIntro, 3200);
         });
 
         window.addEventListener('resize', () => {
-            // Re-initialize canvas sizing cleanly if window resizes before scratching starts
             if (progressText.textContent === '0%') {
                 initScratchFoil();
             }
